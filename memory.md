@@ -1,0 +1,25 @@
+# Project memory — Greenapple landing page
+
+## Knowledge base
+- Client: Greenapple Limited, architectural surfaces manufacturer (est. 2010, Mumbai). Source: `Greenapple_LTD Company Profile.pdf`.
+- Founders: Mr. Pranav Sanghvi (Founder & MD), Mrs. Jeenal Sanghvi (Co-Founder & Director).
+- Contact: info@greenapple.ltd · +91 98200 80763 · @greenapple.ltd · Wadala, Mumbai 400037 (corporate A-164, display A-140/141).
+- Stats: 2,000+ projects, 18 categories, 18+ patents, 500+ clients, 15+ countries, 650+ production team. Factories: Morbi, Jaipur, Gurgaon, Nashik, Ahmedabad.
+- Brand colours (from logo): lime #A8CF45, forest #185743.
+
+## Design decisions
+- No gradients (user requirement). Flat tints only over photos.
+- Fonts: Jost (UI, light) + Instrument Serif italic accents.
+- Hero = Flowform-style photo hero + glass pill nav (v2). Video-style 4-panel section kept as "About" below products.
+- User wants short page and small type: keep body 15px, headings ≤44px.
+- Reference images given: RealestateRoyal, Flowform (rounded panels, list + sticky preview).
+
+## Stack / run
+- Static: `index.html`, `styles.css`, `main.js`; GSAP 3.12.5 + ScrollTrigger (cdnjs), Lenis 1.1.13 (jsdelivr).
+- Serve: `python -m http.server 5173` (see `.claude/launch.json`).
+- Images in `img/` (webp, extracted from PDF; low-res ~400–1000px). `assets/` = scratch extraction, safe to delete.
+
+## Open items
+- Replace PDF-extracted images with high-res originals.
+- Project→location mapping from PDF layout is inferred; "Krishna Raj" omitted (unclear location).
+- Not yet tested on real touch device.
