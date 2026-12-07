@@ -46,3 +46,7 @@
 - Client portraits cropped from `Greenapple_LTD Company Profile.pdf` p.15 at 300dpi → `img/client-*.webp` (~335×375, low-res; fine for avatars).
 - Testimonial text verbatim from the PDF; no star ratings (not in source).
 - Verified at 392px and 1440px: no console errors.
+
+## 2026-12-07 — About page phone optimisation
+- ≤640px: compact hero (no 92svh gap, headline 44–64px, cue hidden), Vision/Mission/Values stack turned into normal flow cards (sticky overlap hid text), tighter section padding/story/stat sizes, shorter team photo, 10px pill tap padding, decor dot moved off headline.
+- Verified at 375px: no horizontal overflow. Note: browser pane cached about.css — hard reload needed when testing.
