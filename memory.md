@@ -27,3 +27,7 @@
 ## Mobile notes
 - Touch/≤800px: About panels become a static 2×2 grid; heading is in flow (`.head{order:-1}`), overlay expand still works.
 - ≤760px nav turns into frosted bar when `.solid`.
+
+## Pages
+- `about.html` (animated) + `about.css` + `about.js`; shares styles.css. User rejected static about page — wants premium, scroll-driven motion, elements moving. Story paragraph is my paraphrase; client to review. Factory state names (Gujarat etc.) added by me from city knowledge.
+- Client portraits live in img/client-{jayendra,sunil,saurabh,vivek}.webp (cropped from PDF page 15). Company profile PDF sits in the parent greenapple folder, outside the repo.

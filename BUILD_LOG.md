@@ -26,3 +26,23 @@
 - About panels (≤800px/touch): heading + button now in normal flow above the 2×2 grid (previously overlapped images); heading hidden while a panel is expanded.
 - ≤480px: tighter bento cells, hero headline/scroll-cue positions, product preview height, smaller project/quote meta text.
 - Verified at 375×812 in browser pane: no horizontal overflow, panel expand/collapse works. Not verified: real touch device, Safari/Firefox, 320px.
+
+## 2026-12-07 — About Us page
+- Added `about.html` (reuses `styles.css`; no JS): intro, team photo, 6 stats, story, vision/mission/values, founders, factory locations, contact/footer.
+- Index nav "About" now links to `about.html`; About page nav links back to index sections.
+- Copy uses only facts from memory.md / existing page (no new claims). Story paragraph is paraphrased — client should review.
+- Verified at 375px (no overflow, top of page). Lower sections and desktop not visually checked.
+
+## 2026-12-07 — About page v2 (animated, replaces static v1)
+- New files: `about.css`, `about.js` (GSAP + ScrollTrigger + Lenis, same CDNs as index). `about.html` rewritten.
+- Hero: line-mask headline reveal, floating outlined pill/hatch + lime/forest dots (idle float + scroll + mouse parallax), scroll cue.
+- Scroll: framed team image with parallax + clip reveal, velocity-reactive two-row marquee, stat count-ups with drawing rules, word-by-word scrubbed story text, parallax image trio, stacking Vision/Mission/Values cards, clip-reveal founder portraits, factory rows, top progress bar.
+- `prefers-reduced-motion` respected (JS animations skipped, content visible).
+- Verified in pane (narrow ~390px): no console errors, no horizontal overflow, all sections animate. Not verified: wide desktop, real touch, Safari/Firefox.
+
+## 2026-12-07 — About page: leadership layout, type sizes, client experiences
+- Reduced marquee and factory-name font sizes; Leadership now 2-col (sticky heading + portraits) to remove empty right side.
+- Added "Client experiences" section on about page (before contact): 4 varied testimonial cards on a grey panel (centred avatar, photo-side card, quote-mark card, speech-bubble card), staggered rise/pop/drift animation.
+- Client portraits cropped from `Greenapple_LTD Company Profile.pdf` p.15 at 300dpi → `img/client-*.webp` (~335×375, low-res; fine for avatars).
+- Testimonial text verbatim from the PDF; no star ratings (not in source).
+- Verified at 392px and 1440px: no console errors.
