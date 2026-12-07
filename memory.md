@@ -22,4 +22,8 @@
 ## Open items
 - Replace PDF-extracted images with high-res originals.
 - Project→location mapping from PDF layout is inferred; "Krishna Raj" omitted (unclear location).
-- Not yet tested on real touch device.
+- Mobile pass done 2026-12-07 (375px verified in emulation); real touch device, Safari/Firefox, 320px still untested.
+
+## Mobile notes
+- Touch/≤800px: About panels become a static 2×2 grid; heading is in flow (`.head{order:-1}`), overlay expand still works.
+- ≤760px nav turns into frosted bar when `.solid`.

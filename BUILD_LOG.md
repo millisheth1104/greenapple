@@ -20,3 +20,9 @@
 - Products trimmed to 6 featured (Vito, Vero, Stone Boards, Nex Clad, Flexi Stone, Aero) with "Request the full catalogue" link; list now hover/click only, preview no longer sticky.
 - Added compact Foundation section: vision/mission/values + founder portraits.
 - Verified at 1440px, no console errors.
+
+## 2026-12-07 — Mobile responsive pass
+- Nav (≤760px): full-width frosted bar once scrolled, so logo no longer collides with content; smaller logo.
+- About panels (≤800px/touch): heading + button now in normal flow above the 2×2 grid (previously overlapped images); heading hidden while a panel is expanded.
+- ≤480px: tighter bento cells, hero headline/scroll-cue positions, product preview height, smaller project/quote meta text.
+- Verified at 375×812 in browser pane: no horizontal overflow, panel expand/collapse works. Not verified: real touch device, Safari/Firefox, 320px.
