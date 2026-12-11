@@ -1,3 +1,6 @@
 assets/
 *.pdf
 .claude/
+data/
+uploads/
+node_modules/

@@ -1,0 +1,20 @@
+/* Contact enquiry form — flat, no gradients; follows the Greenapple palette. */
+#enquiry{margin-top:clamp(36px,6vh,64px)}
+.eq{max-width:760px;background:var(--panel,#FBFAF7);border:1px solid var(--line,rgba(17,26,21,.13));border-radius:var(--r,24px);padding:clamp(20px,2.4vw,36px)}
+.eq h3{font-size:clamp(22px,1.2vw + 14px,32px);font-weight:300;letter-spacing:-.015em;margin-bottom:20px;line-height:1.1}
+.eq h3 em{font-size:1.05em}
+.eq-g{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.eq-f{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.eq-f span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--mute,#5C655F)}
+.eq-f input,.eq-f select,.eq-f textarea{width:100%;padding:11px 16px;border:1px solid var(--line,rgba(17,26,21,.13));border-radius:14px;background:#fff;font:inherit;font-weight:300;color:var(--ink,#111A15);transition:border-color .3s,box-shadow .3s}
+.eq-f textarea{resize:vertical;min-height:110px;line-height:1.55}
+.eq-f input:focus,.eq-f select:focus,.eq-f textarea:focus{outline:0;border-color:var(--forest,#185743);box-shadow:0 0 0 3px #E4EFC3}
+.eq-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.eq-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.eq-b{padding:12px 26px;border-radius:999px;border:1px solid var(--lime,#A8CF45);background:var(--lime,#A8CF45);color:var(--ink,#111A15);font:inherit;font-size:12px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .35s,color .35s,border-color .35s}
+.eq-b:hover{background:var(--forest,#185743);border-color:var(--forest,#185743);color:#fff}
+.eq-b:disabled{opacity:.55;pointer-events:none}
+.eq-s{font-size:14px;color:var(--mute,#5C655F)}
+.eq-s.ok{color:var(--forest,#185743)}
+.eq-s.bad{color:#B3402F}
+@media(max-width:560px){.eq-g{grid-template-columns:1fr}}

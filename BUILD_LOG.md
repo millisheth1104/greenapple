@@ -50,3 +50,23 @@
 ## 2026-12-07 — About page phone optimisation
 - ≤640px: compact hero (no 92svh gap, headline 44–64px, cue hidden), Vision/Mission/Values stack turned into normal flow cards (sticky overlap hid text), tighter section padding/story/stat sizes, shorter team photo, 10px pill tap padding, decor dot moved off headline.
 - Verified at 375px: no horizontal overflow. Note: browser pane cached about.css — hard reload needed when testing.
+
+## 2026-12-10 — Local run
+- Cloned repo (Windows: needed `git -c core.longpaths=true` due to long path). Static site, no install.
+- Port 8080 was occupied by another site; served via `python -m http.server 5173` -> http://localhost:5173. Page loads (200).
+
+## 2026-12-10 — Admin backend + panel
+- Added zero-dependency Node backend (`server.js`) with JSON-file storage (`data/db.json`, seeded from `seed.js` using the live page content).
+- Admin panel at `/admin/` themed to the site: Dashboard (tiles, 14-day chart, latest enquiries, activity), Enquiries (filters, search, status, notes, reply, CSV export), Products / Projects / Testimonials (add, edit, delete, reorder, publish toggle, image picker), Statistics, Media library (upload/delete, 8 MB, WEBP/PNG/JPG), Settings (contact details, password).
+- Public site now reads from the backend via `/content.js` (products, projects, testimonials, stats, contact details) and has an enquiry form (`enquiry.js`) posting to `/api/enquiries`. Falls back to built-in content on a static host.
+- Verified: login/logout, CSRF header guard, validation, upload sniffing, rate-limited public enquiry, content propagation to home + about, desktop and 375px admin layouts. Test data removed afterwards.
+- Fixes during build: stacked image-picker modal no longer closes the edit drawer; `/me` returns 200 when signed out; mobile row actions wrap correctly.
+
+## 2026-12-10 — Admin redesigned after the Pilot India admin
+- Studied Pilot admin (UI + `admin/README.md`); rebuilt `admin/admin.css` + `admin/admin.js` in the same structure with Greenapple theme.
+- Added: dashboard with 6 stat cards, "Edits today" and Recent edits with Undo; Pages editor (text + SEO with Google-style preview); Visitors tracker (live count, 7/30/90 days, per-day chart, top pages, sources); Theme & UI (colour tokens, live preview, reset/save); Enquiries as a Leads-style table with stat cards + CSV; product/project/testimonial lists with filter pills + search; Settings now holds contact details, headline numbers, password, activity log.
+- Server: backups + restore, pages/theme/visitors endpoints, SEO/theme injection in `servePage`, visit tracking, login honeypot.
+- Verified in browser: page edit goes live, Undo restores, theme/SEO injection, visitor counting (bots excluded), desktop + 375px layouts. Test data reset afterwards.
+
+## 2026-12-11 — Admin opened for staging + push
+- Admin no longer asks for a login (`ADMIN_REQUIRE_LOGIN=1` brings it back); sidebar shows "staging · no login", sign-out hidden. Added README.md. `data/` fully git-ignored.

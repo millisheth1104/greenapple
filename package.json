@@ -1,0 +1,8 @@
+{
+  "name": "greenapple",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Greenapple Limited site + admin panel (zero dependencies)",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="enquiry.css">
 </head>
 <body>
 
@@ -36,7 +37,7 @@
       <svg class="sh" viewBox="0 0 140 64" aria-hidden="true" style="width:1.5em"><defs><clipPath id="hc"><rect x="1" y="1" width="138" height="62" rx="6"/></clipPath></defs><g clip-path="url(#hc)"><path d="M-40 70L30 -6M-26 70L44 -6M-12 70L58 -6M2 70L72 -6M16 70L86 -6M30 70L100 -6M44 70L114 -6M58 70L128 -6M72 70L142 -6M86 70L156 -6M100 70L170 -6M114 70L184 -6M128 70L198 -6"/></g><rect x="1" y="1" width="138" height="62" rx="6"/></svg>
     </span></span>
   </h1>
-  <div class="scrollcue">Architectural surfaces · since 2010</div>
+  <div class="scrollcue" data-copy="note">Architectural surfaces · since 2010</div>
 </section>
 
 <!-- ============ BENTO ============ -->
@@ -45,18 +46,18 @@
     <div class="cell intro">
       <span class="eyebrow">About Greenapple</span>
       <div><h2>Surfaces<br>that endure</h2></div>
-      <p>Lightweight, durable architectural surfaces — engineered in our own factories and delivered across 2,000+ projects.</p>
+      <p data-copy="intro">Lightweight, durable architectural surfaces — engineered in our own factories and delivered across 2,000+ projects.</p>
     </div>
-    <div class="cell"><h3>Engineered<br>Durability</h3><p>18 product categories, 18+ patents, every product tested at NIBL Laboratories.</p></div>
-    <div class="cell"><h3>Five<br>Factories</h3><p>Morbi, Jaipur, Gurgaon, Nashik and Ahmedabad — 6,95,000+ sq.ft.</p></div>
+    <div class="cell"><h3>Engineered<br>Durability</h3><p data-copy="card1">18 product categories, 18+ patents, every product tested at NIBL Laboratories.</p></div>
+    <div class="cell"><h3>Five<br>Factories</h3><p data-copy="card2">Morbi, Jaipur, Gurgaon, Nashik and Ahmedabad — 6,95,000+ sq.ft.</p></div>
     <div class="cell img">
       <img src="img/install.webp" alt="" loading="lazy" style="object-position:50% 30%">
       <h3>Precision<br>Installation</h3>
-      <p>Wet cladding and ceiling systems fitted by our own technical team.</p>
+      <p data-copy="card3">Wet cladding and ceiling systems fitted by our own technical team.</p>
     </div>
     <div class="cell img sm">
       <img src="img/nardo.webp" alt="" loading="lazy">
-      <div class="big" data-count="15" data-suffix="+">15+</div>
+      <div class="big" data-stat="countries" data-count="15" data-suffix="+">15+</div>
       <div><h3>Countries</h3><p>2,000+ projects delivered.</p></div>
     </div>
   </div>
@@ -83,9 +84,9 @@
       <span class="eyebrow">Our foundation</span>
       <h2 class="h2">Built on a clear <em>point of view.</em></h2>
       <dl class="vmv">
-        <div><dt>Vision</dt><dd>To redefine architectural surfaces across India and beyond with innovation, timeless aesthetics and engineered durability.</dd></div>
-        <div><dt>Mission</dt><dd>To empower architects, designers and builders with lightweight surfaces and precision bonding systems.</dd></div>
-        <div><dt>Values</dt><dd>Ethical integrity, safety and precision, with a steady commitment to innovation, quality and reliability.</dd></div>
+        <div><dt>Vision</dt><dd data-copy="vision">To redefine architectural surfaces across India and beyond with innovation, timeless aesthetics and engineered durability.</dd></div>
+        <div><dt>Mission</dt><dd data-copy="mission">To empower architects, designers and builders with lightweight surfaces and precision bonding systems.</dd></div>
+        <div><dt>Values</dt><dd data-copy="values">Ethical integrity, safety and precision, with a steady commitment to innovation, quality and reliability.</dd></div>
       </dl>
     </div>
     <div class="people">
@@ -135,7 +136,7 @@
 
 <!-- ============ PROJECTS ============ -->
 <section class="projects sec wrap" id="projects">
-  <div class="sec-head"><div><span class="eyebrow">Project portfolio</span><h2 class="h2">On skylines you <em>know.</em></h2></div><p>Hotels, resorts, malls and towers across Mumbai, Goa and beyond.</p></div>
+  <div class="sec-head"><div><span class="eyebrow">Project portfolio</span><h2 class="h2">On skylines you <em>know.</em></h2></div><p data-copy="projects">Hotels, resorts, malls and towers across Mumbai, Goa and beyond.</p></div>
   <div class="plist2" id="prj"></div>
   <p class="more">And many more&hellip;</p>
 </section>
@@ -153,18 +154,21 @@
 <section class="cta sec wrap" id="contact">
   <span class="eyebrow">Get in touch</span>
   <h2>Let's specify your next <em>surface.</em></h2>
-  <a class="mail" href="mailto:info@greenapple.ltd">info@greenapple.ltd</a>
+  <a class="mail" data-bind="email" href="mailto:info@greenapple.ltd">info@greenapple.ltd</a>
   <div class="cols3">
-    <div><h4>Phone</h4><a href="tel:+919820080763">+91 98200 80763</a><br><a href="https://instagram.com/greenapple.ltd" target="_blank" rel="noopener">@greenapple.ltd</a></div>
-    <div><h4>Corporate office</h4>A-164, 1st level, Antophill Warehousing Complex, Next to Vidyalankar College, Wadala, Mumbai 400037</div>
-    <div><h4>Display centre</h4>A-140/141, 1st level, Antophill Warehousing Complex, Next to Vidyalankar College, Wadala, Mumbai 400037</div>
+    <div><h4>Phone</h4><a data-bind="phone" href="tel:+919820080763">+91 98200 80763</a><br><a data-bind="instagram" href="https://instagram.com/greenapple.ltd" target="_blank" rel="noopener">@greenapple.ltd</a></div>
+    <div><h4>Corporate office</h4><span data-bind="corporate">A-164, 1st level, Antophill Warehousing Complex, Next to Vidyalankar College, Wadala, Mumbai 400037</span></div>
+    <div><h4>Display centre</h4><span data-bind="display">A-140/141, 1st level, Antophill Warehousing Complex, Next to Vidyalankar College, Wadala, Mumbai 400037</span></div>
   </div>
+  <div id="enquiry"></div>
 </section>
 <footer class="wrap"><img src="img/logo.png" alt="Greenapple Limited"><span>&copy; 2026 Greenapple Limited. All rights reserved.</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="/content.js"></script>
 <script src="main.js"></script>
+<script src="enquiry.js"></script>
 </body>
 </html>

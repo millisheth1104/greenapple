@@ -153,6 +153,8 @@
     el.textContent = ''; el.appendChild(frag);
   };
 
+  const C = window.GA_CONTENT; // injected by /content.js when served by server.js; absent on a plain static host
+
   /* ---------- counters ---------- */
   document.querySelectorAll('[data-count]').forEach(el => {
     const end = +el.dataset.count, suf = el.dataset.suffix || '', plain = el.dataset.group === '0';
@@ -185,6 +187,10 @@
   ];
   const FEAT = ['Vito', 'Vero', 'Stone Boards', 'Nex Clad', 'Flexi Stone', 'Aero'];
   for (let k = P.length - 1; k >= 0; k--) if (!FEAT.includes(P[k][0])) P.splice(k, 1);
+  if (C && C.products) { // admin-managed products: [name, category, description, '', image]
+    const live = C.products.filter(p => p.featured);
+    if (live.length) P.splice(0, P.length, ...live.map(p => [p.name, p.category, p.description, '', p.image]));
+  }
   const plist = document.getElementById('plist'), pv = document.getElementById('pv');
   const pcat = document.getElementById('pk-cat'), pno = document.getElementById('pk-no'), pnm = document.getElementById('pk-nm'), pds = document.getElementById('pk-ds');
   const pad = n => String(n).padStart(2, '0');
@@ -192,7 +198,7 @@
     const li = document.createElement('li');
     li.innerHTML = `<button type="button"><span class="no">${pad(i + 1)}</span><span class="nm">${p[0]}</span><span class="cat">${p[1]}</span></button>`;
     plist.appendChild(li);
-    const im = new Image(); im.src = `img/${p[3]}.webp`; im.alt = p[0]; im.loading = i < 2 ? 'eager' : 'lazy'; pv.appendChild(im);
+    const im = new Image(); im.src = p[4] || `img/${p[3]}.webp`; im.alt = p[0]; im.loading = i < 2 ? 'eager' : 'lazy'; pv.appendChild(im);
   });
   const lis = [...plist.children], pimgs = [...pv.querySelectorAll('img')];
   let pcur = -1;
@@ -212,18 +218,20 @@
   });
 
   /* ---------- projects ---------- */
-  const J = [['Deltin Casino', 'Goa'], ['Lodha NCP', 'Mumbai'], ['Palladium Mall', 'Lower Parel'], ['Runwal', 'Mumbai'], ['Piramal', 'Mahalaxmi'], ['Della Resorts', 'Lonavala'], ['Palais Royal', 'Worli'], ['CJ House', 'Worli'], ['Rustom Jee', 'Prabhadevi'], ['Waterfront Tower', 'Colaba'], ['Radisson', 'Goa'], ['Prime Focus', 'Goregaon'], ['Tamora Hotel', 'Coimbatore'], ['Marriott Resort', 'Mahabaleshwar']];
+  let J = [['Deltin Casino', 'Goa'], ['Lodha NCP', 'Mumbai'], ['Palladium Mall', 'Lower Parel'], ['Runwal', 'Mumbai'], ['Piramal', 'Mahalaxmi'], ['Della Resorts', 'Lonavala'], ['Palais Royal', 'Worli'], ['CJ House', 'Worli'], ['Rustom Jee', 'Prabhadevi'], ['Waterfront Tower', 'Colaba'], ['Radisson', 'Goa'], ['Prime Focus', 'Goregaon'], ['Tamora Hotel', 'Coimbatore'], ['Marriott Resort', 'Mahabaleshwar']];
+  if (C && C.projects && C.projects.length) J = C.projects.map(p => [p.name, p.location]);
   const prj = document.getElementById('prj');
   J.forEach(j => prj.insertAdjacentHTML('beforeend', `<div class="prow"><span class="a">${j[0]}</span><span class="b">${j[1]}</span></div>`));
   if (!reduce) gsap.from('.prow', { opacity: 0, yPercent: 40, duration: 1, stagger: .05, ease: 'power3.out', scrollTrigger: { trigger: prj, start: 'top 85%' } });
 
   /* ---------- voices ---------- */
-  const V = [
+  let V = [
     ['Ar. Jayendra Patel', 'Specious Designs Architects Pvt Ltd', 'Greenapple has been our trusted partner for innovative, affordable and eco-friendly solutions, consistently delivering quality products and exceptional service.'],
     ['Ar. Saurabh Chatterjee', 'Skyline Architects', 'Greenapple offers versatile cladding solutions, innovative design possibilities, and excellent value with easy maintenance.'],
     ['Ar. Sunil Gambhani', 'Drishti Architects and Interior Designers', 'Greenapple offers a versatile range of boards, backed by a capable team that ensures creative possibilities and efficient execution.'],
     ['Ar. Vivek Bhole', 'Neo Modern Architects', "Greenapple's extensive product range, material versatility, and expert guidance make it an ideal partner for innovative and sustainable architectural projects."]
   ];
+  if (C && C.testimonials && C.testimonials.length) V = C.testimonials.map(t => [t.name, t.firm, t.quote]);
   const who = document.getElementById('who'), qt = document.getElementById('qt');
   V.forEach((v, i) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<b>${v[0]}</b><span>${v[1]}</span>`; b.onclick = () => showQ(i, true); who.appendChild(b); });
   let qi = -1, qtimer;

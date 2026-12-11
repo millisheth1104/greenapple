@@ -31,3 +31,31 @@
 ## Pages
 - `about.html` (animated) + `about.css` + `about.js`; shares styles.css. User rejected static about page — wants premium, scroll-driven motion, elements moving. Story paragraph is my paraphrase; client to review. Factory state names (Gujarat etc.) added by me from city knowledge.
 - Client portraits live in img/client-{jayendra,sunil,saurabh,vivek}.webp (cropped from PDF page 15). Company profile PDF sits in the parent greenapple folder, outside the repo.
+
+- Local run: port 8080 may be taken on this machine; use 5173. On Windows clone with `-c core.longpaths=true` if path is long.
+
+## Admin backend (added 2026-12-10)
+- Run: `node server.js` -> site http://localhost:5173/ , admin http://localhost:5173/admin/ . Zero npm deps (Node 18+). Replaces `python -m http.server`.
+- Login: `admin` + password auto-generated on first run in `data/admin-credentials.txt` (deleted when password changed in Admin > Settings). Or set `ADMIN_PASSWORD` env before first run.
+- Files: `server.js` (API + static), `seed.js` (initial content), `admin/` (SPA: index.html, admin.css, admin.js), `enquiry.js/.css` (contact form), `data/db.json` (runtime DB, gitignored), `uploads/` (gitignored).
+- Admin sections: Dashboard, Enquiries (status/notes/CSV), Products (featured = shown on home list), Projects, Testimonials, Statistics, Media, Settings (contact details, password, activity log).
+- Public wiring: `/content.js` (dynamic) sets `window.GA_CONTENT` and binds `[data-stat]`, `[data-bind]`, `[data-tid]`. `main.js` reads it for products/projects/testimonials; falls back to hardcoded arrays on a plain static host.
+- Admin theme = site theme: paper #F3F1EA, forest #185743 / deep #0F2A21 sidebar, lime #A8CF45 accents, Jost + Instrument Serif italic, no gradients.
+- Security: scrypt passwords, signed HttpOnly SameSite=Strict cookie, `x-ga` header on writes, login + enquiry rate limits, magic-byte image validation (no SVG), static allowlist blocks server.js/data/dotfiles. Binds 127.0.0.1 only.
+- Port 8080 is taken by another site on this machine; use 5173. Windows clone needs `-c core.longpaths=true` from deep paths.
+
+## Admin open items
+- Enquiries are stored only; no email/SMTP notification yet.
+- About-page testimonial cards are bound by `data-tid` (4 fixed ids); new testimonials appear on home only.
+- Stats on the bento ("2,000+ projects" text) are static copy; only counters are bound.
+- Before public hosting: HTTPS, reverse proxy, set `HOST`, back up `data/`.
+
+## Admin redesign to match Pilot India admin (2026-12-10)
+- Reference: `C:\Users\vedant\OneDrive\Desktop\pilot india\admin` (served by `serve.mjs` on :8080). Pilot IA: Dashboard, Pages, URLs, Products, Blog, Media, Leads, Visitors, Theme & UI; backups + "Undo to here"; per-device login bans.
+- Greenapple admin now mirrors it in the Greenapple palette (flush deep-green sidebar, white active pill, serif-italic headings, icon-chip stat cards, dark "Edits today" card, black pill buttons). Nav: Dashboard, Pages, Products, Projects, Testimonials, Media, Enquiries, Visitors, Theme & UI, Settings.
+- New backend: `commit()` snapshots content to `data/backups/*.json` before every content edit (150 kept); `POST /api/admin/restore/:id` = Undo (never touches enquiries/users). Pages editor (`data-copy` text blocks + per-page SEO title/description, injected at serve time by `servePage`). Theme editor (7 colour tokens, injected as `:root{}` into page HTML). Visitor tracker (`data/visits.jsonl`, cookie `ga_v`, bots + admin excluded, 30-min sessions, India-time days). Login honeypot field.
+- Not copied from Pilot (no equivalent on a 2-page site): URLs/slug editor, Blog, visual click-to-edit page editor, Postgres production store, per-device ban list.
+
+## Staging: admin open (2026-12-11)
+- Login removed for staging: `/admin` opens straight to the dashboard (`OPEN_ADMIN` in server.js). `ADMIN_REQUIRE_LOGIN=1 node server.js` restores the login. Writes still need the `x-ga` header. Re-enable the login before any public launch (anyone can edit content and read enquiries while open).
+- `data/` is fully git-ignored (db, backups, visits, secrets); `uploads/` too.
